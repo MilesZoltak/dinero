@@ -52,7 +52,11 @@ These came out of a voice conversation; he agreed to "one vendor" but did not si
 - Deployed 2026-11-20 (dinero-mcp-00012-2dk), backfilled and applied: Rocket Money-style insights (`mcp/src/insights.ts`): subcategories from Plaid's detailed category, `spending_by_month`, `top_merchants`, `spending_this_month`, `upcoming`, `safe_to_spend`, `worth_a_look`. `plaidDetailed` backfilled and subcategories recomputed (854 rows, no category changes). The six $1,750 Venmo rent payments are marked Housing & Rent by hand; future ones need the same until a rule can match on amount.
 - The old `get_spending_by_category` in `src/lib/chatbot/tools.ts` was wrong: it asked for 1000 rows but `queryTransactionsTool` clamps to 50, so category totals covered only 50 transactions. The `mcp/` version aggregates every transaction in the range.
 
-## Security problems in the current code (fix or retire during the rewrite)
+## Old Next.js app removed (2026-12-19)
+
+The Next.js dashboard, its `/api/*` routes, the Gemini chat, the Firebase login and the GitHub Actions deploy workflow were deleted from `main`. The repo is now `mcp/` plus docs. The last deployed copy may still be served at `dinero-3e826.web.app` until the Firebase Hosting site is disabled; its API routes require a signed-in, allowlisted user (the `config/auth` Firestore document holds the allowlist). File paths under `src/` mentioned below refer to the deleted app and are kept for history.
+
+## Security problems in the old code (history)
 
 **Fixed in the lockdown change, pending merge:** every `/api/*` handler now calls `requireUser` (`src/lib/serverAuth.ts`), which verifies the Firebase ID token against Google's keys, requires a verified email, and checks it against an allowlist. `?bypassAuth=true` is removed. The dashboard sends the token through `authFetch`. The checks live in the handlers, not `proxy.ts`, so they do not depend on whether Firebase's Next adapter runs a proxy file.
 
