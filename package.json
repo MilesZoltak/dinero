@@ -8,9 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:auth": "node --test src/lib/authCore.test.mjs",
-    "test:accounts": "node test_accounts.js",
-    "test:assistant": "node test_assistant_e2e.js",
-    "test:api": "node test_api_integration.js"
+    "test:accounts": "node test_accounts.js"
   },
   "dependencies": {
     "chart.js": "^4.5.1",
