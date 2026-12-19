@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '@/lib/firebaseClient';
-import ChatSidebar from '@/components/chat/ChatSidebar';
 import { 
   LayoutDashboard, 
   CreditCard, 
@@ -29,7 +28,6 @@ export default function DashboardLayout({
   const router = useRouter();
   const [isCloudMode, setIsCloudMode] = useState<boolean | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
-  const [isChatOpen, setIsChatOpen] = useState(false);
 
   // Auth Guard: redirect unauthenticated users back to login page
   useEffect(() => {
@@ -165,8 +163,6 @@ export default function DashboardLayout({
         {children}
       </main>
 
-      {/* Floating Dinero AI Assistant Widget */}
-      <ChatSidebar />
 
       {/* Mobile Fixed Bottom Tab Bar */}
       <nav className="mobile-bottom-nav">
